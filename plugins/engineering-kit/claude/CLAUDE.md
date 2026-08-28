@@ -63,3 +63,7 @@ Check, in order of importance:
 - Never commit secrets, tokens, or `.env` values.
 - Never weaken or delete a failing test to make a build pass.
 - Never disable static analysis rules inline without a comment explaining why.
+- Never add an AI watermark or signature — no "Co-Authored-By: Claude", no
+  "🤖 Generated with Claude Code", no equivalent — to commits, PR
+  descriptions, code comments, or any other artifact. Authorship is the
+  human committer's (see `docs/ai-guidelines.md`).

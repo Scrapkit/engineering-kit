@@ -10,6 +10,9 @@ and are imported into every project; this document covers the human side.
   tested by the developer who commits it, to the same standard as hand-written
   code. "The AI wrote it" is never an explanation in a review or an incident.
 - Do not commit code you cannot explain line by line.
+- No AI watermark or signature anywhere — not in commits (`Co-Authored-By:
+  Claude` and the like), not in PR descriptions, not in code comments. The
+  commit is the human's, in full.
 
 ## What AI is for
 

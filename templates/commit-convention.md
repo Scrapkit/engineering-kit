@@ -34,6 +34,9 @@ We follow [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/)
   footer explaining the migration path. Breaking commits require a major
   release of the package they touch.
 - Reference issues in the footer: `Closes #123`.
+- No AI attribution in the footer or anywhere else: no `Co-Authored-By:
+  Claude`, no "🤖 Generated with Claude Code", no equivalent watermark.
+  Commits are authored by the human who reviewed and committed them.
 
 ## Examples
 
