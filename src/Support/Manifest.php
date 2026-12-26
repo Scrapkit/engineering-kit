@@ -82,6 +82,7 @@ final class Manifest
     public static function skillReferences(): array
     {
         return [
+            'add-ci-workflows' => [],
             'code-review' => ['pull-request-guidelines.md', 'security-guidelines.md'],
             'feature-development' => ['architecture-guidelines.md', 'rfc-guidelines.md'],
             'quality-audit' => ['coding-guidelines.md', 'architecture-guidelines.md', 'security-guidelines.md'],

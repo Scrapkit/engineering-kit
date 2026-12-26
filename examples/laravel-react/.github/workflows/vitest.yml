@@ -1,0 +1,23 @@
+# Copied as is from examples/caller-vitest.yml in Scrapkit/ci-pipeline,
+# where this file's name, triggers and version are decided. Only the inputs
+# under `with:` belong to this project.
+name: Vitest
+
+on:
+  push:
+    branches: [main]
+    paths: &paths
+      - "**/*.js"
+      - "**/*.jsx"
+      - "**/*.ts"
+      - "**/*.tsx"
+      - "package.json"
+      - "package-lock.json"
+      - "vitest.config.*"
+      - ".github/workflows/vitest.yml"
+  pull_request:
+    paths: *paths
+
+jobs:
+  vitest:
+    uses: Scrapkit/ci-pipeline/.github/workflows/vitest.yml@v2

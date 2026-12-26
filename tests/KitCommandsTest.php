@@ -36,6 +36,14 @@ describe('engineering-kit:install', function () {
             ->toContain('vendor/scrapkit/engineering-kit/configs/php/phpstan.neon');
     });
 
+    it('points to the skill for CI and installs no workflow', function () {
+        $this->artisan('engineering-kit:install')
+            ->expectsOutputToContain('/engineering-kit:add-ci-workflows')
+            ->assertSuccessful();
+
+        expect((new Filesystem)->isDirectory(base_path('.github/workflows')))->toBeFalse();
+    });
+
     it('creates CLAUDE.md with the org-wide import', function () {
         $this->artisan('engineering-kit:install')->assertSuccessful();
 

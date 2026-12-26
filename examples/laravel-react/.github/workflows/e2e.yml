@@ -1,0 +1,24 @@
+# Copied as is from examples/caller-playwright.yml in Scrapkit/ci-pipeline,
+# where this file's name, triggers and version are decided. Only the inputs
+# under `with:` belong to this project.
+name: E2E Tests
+
+on:
+  push:
+    branches: [main]
+    paths: &paths
+      - "**/*.js"
+      - "**/*.jsx"
+      - "**/*.ts"
+      - "**/*.tsx"
+      - "package.json"
+      - "package-lock.json"
+      - "playwright.config.*"
+      - "e2e/**"
+      - ".github/workflows/e2e.yml"
+  pull_request:
+    paths: *paths
+
+jobs:
+  playwright:
+    uses: Scrapkit/ci-pipeline/.github/workflows/playwright.yml@v2

@@ -2,7 +2,7 @@
 
 use Scrapkit\EngineeringKit\Support\Manifest;
 
-dataset('skills', ['code-review', 'feature-development', 'refactoring', 'quality-audit']);
+dataset('skills', ['add-ci-workflows', 'code-review', 'feature-development', 'refactoring', 'quality-audit']);
 
 it('ships the Boost core guidelines', function () {
     $path = Manifest::packagePath('resources/boost/guidelines/core.blade.php');
