@@ -26,6 +26,15 @@ their own `references/` directory; there is no other copy to look for.
 - Prefer the simplest solution that solves the problem. No speculative
   abstractions.
 
+## When creating a branch
+
+- Every branch starts from an issue. Look for an existing one first; if there
+  is none, create it before the branch.
+- Name the branch `<type>/#<issue>-<description>/<name>`, e.g.
+  `feat/#42-passkey-login/vincenzo`: `type` from the commit convention, the
+  issue number with a short kebab-case description, and the name of the
+  developer who owns the branch. Never invent an issue number.
+
 ## When generating code
 
 - Follow the shared standards: Pint (laravel preset) for PHP, the shared
@@ -66,4 +75,4 @@ Check, in order of importance:
 - Never add an AI watermark or signature — no "Co-Authored-By: Claude", no
   "🤖 Generated with Claude Code", no equivalent — to commits, PR
   descriptions, code comments, or any other artifact. Authorship is the
-  human committer's; see [ai-guidelines.md](../docs/ai-guidelines.md#ownership).
+  human committer's (see `docs/ai-guidelines.md`).

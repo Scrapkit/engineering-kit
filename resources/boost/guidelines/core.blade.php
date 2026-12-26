@@ -16,6 +16,12 @@ The full standards live in `vendor/scrapkit/engineering-kit/docs/`
 - Prefer the simplest solution that solves the problem. No speculative
   abstractions.
 
+### When creating a branch
+
+- Every branch starts from an issue: if none exists, create it first.
+- Name the branch `<type>/#<issue>-<description>/<name>`, e.g.
+  `feat/#42-passkey-login/vincenzo` (`name` is the developer who owns it).
+
 ### When generating code
 
 - PHP: Pint (`laravel` preset) and PHPStan level 7 via the shared configs;

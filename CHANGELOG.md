@@ -4,6 +4,21 @@ All notable changes to `scrapkit/engineering-kit` / `@scrapkit/engineering-kit`
 are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## Unreleased
+
+### Added
+
+- **Branch naming convention, issue first.** Branches are named
+  `<type>/#<issue>-<description>/<name>` (e.g.
+  `feat/#42-passkey-login/vincenzo`), and an issue is created first when none
+  exists. Stated in `docs/pull-request-guidelines.md`, the org-wide
+  `CLAUDE.md` and the Boost guidelines.
+
+### Fixed
+
+- The plugin's copy of `CLAUDE.md` had drifted from the canonical file, which
+  failed the test suite.
+
 ## v2.4.1 - 2026-07-29
 
 ### Fixed

@@ -1,5 +1,22 @@
 # Pull Request Guidelines
 
+## Branching
+
+- **Issue first.** Every branch belongs to an issue. If none exists, create it
+  before creating the branch.
+- Name the branch `<type>/#<issue>-<description>/<name>`:
+
+  | Part | Value |
+  | --- | --- |
+  | `type` | A type from the [commit convention](../templates/commit-convention.md): `feat`, `fix`, `docs`, … |
+  | `#<issue>-<description>` | The issue number and a short kebab-case description |
+  | `name` | The developer who owns the branch, lowercase |
+
+  For example `feat/#42-passkey-login/vincenzo` or
+  `fix/#57-locale-fallback/vincenzo`.
+- Branches opened by scheduled workflows (e.g. `quality-audit/<date>`) are
+  exempt: no developer and no issue stand behind them.
+
 ## Authoring
 
 - **Small PRs.** One logical change; aim for a diff a reviewer can hold in
@@ -13,7 +30,7 @@
   title follows the same format (`feat(users): …`) because it becomes the
   squash commit.
 - Fill the PR template (installed to `.github/PULL_REQUEST_TEMPLATE.md`):
-  what, why, how, checklist. Link the issue.
+  what, why, how, checklist. Link the issue the branch is named after (`Closes #42`).
 - CI must be green before requesting review: Pint, PHPStan, ESLint, Prettier,
   Pest/Vitest — all via the `Scrapkit/ci-pipeline` reusable workflows.
 - Draft PRs for work-in-progress; ready-for-review means *you* already
