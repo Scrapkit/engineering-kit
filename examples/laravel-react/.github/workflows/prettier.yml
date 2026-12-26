@@ -1,0 +1,28 @@
+# Copied as is from examples/caller-prettier-check.yml in Scrapkit/ci-pipeline,
+# where this file's name, triggers and version are decided. Only the inputs
+# under `with:` belong to this project.
+name: Prettier
+
+on:
+  push:
+    branches: [main]
+    paths: &paths
+      - "**/*.js"
+      - "**/*.jsx"
+      - "**/*.ts"
+      - "**/*.tsx"
+      - "**/*.css"
+      - "**/*.md"
+      - "**/*.json"
+      - ".prettierrc*"
+      - ".prettierignore"
+      - "prettier.config.*"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/prettier.yml"
+  pull_request:
+    paths: *paths
+
+jobs:
+  prettier:
+    uses: Scrapkit/ci-pipeline/.github/workflows/prettier-check.yml@v2

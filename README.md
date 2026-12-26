@@ -14,8 +14,9 @@ It ships as two packages from the same repository and version tag:
 
 CI is intentionally **not** part of this package: reusable GitHub Actions
 workflows live in [`Scrapkit/ci-pipeline`](https://github.com/Scrapkit/ci-pipeline)
-and are referenced from consumer projects (see
-[`examples/laravel-react/.github/workflows/ci.yml`](examples/laravel-react/.github/workflows/ci.yml)).
+and are called from consumer projects. The `/engineering-kit:add-ci-workflows`
+skill adds those callers and keeps them aligned
+(see [CI workflows](#ci-workflows)).
 
 ## What's inside
 
@@ -26,7 +27,7 @@ processes/     how the team works — TDD, DORA delivery metrics, dev tooling (i
 configs/       php/ (phpstan.neon, pint.json)  javascript/ (eslint, prettier, tsconfig)  testing/ (pest, vitest)
 templates/     PR template, issue template, RFC template, commit convention
 claude/        org-wide CLAUDE.md, imported into each project's CLAUDE.md
-plugins/       the Claude Code plugin: reusable prompts (code review, feature dev, refactoring, quality audit)
+plugins/       the Claude Code plugin: reusable prompts (code review, feature dev, refactoring, quality audit, CI workflows)
                plus a SessionStart hook that carries the org rules where Composer cannot
 resources/     boost/ — guidelines and skills auto-discovered by Laravel Boost
 examples/      a fully wired Laravel + React + TypeScript consumer project
@@ -80,7 +81,7 @@ entry becomes unnecessary but keeps working — nothing to migrate.
 
 ## The prompts as a Claude Code plugin
 
-The four prompts ship **only** as a Claude Code plugin, installed over git
+The five prompts ship **only** as a Claude Code plugin, installed over git
 rather than Composer, so one route reaches every repository — PHP or not — and
 no un-namespaced copy can drift. They are namespaced accordingly:
 `/engineering-kit:quality-audit`, not `/quality-audit`.
@@ -174,13 +175,35 @@ export default { ...base, tailwindStylesheet: 'resources/css/app.css' };
 { "extends": "@scrapkit/engineering-kit/tsconfig.base.json", "include": ["resources/js/**/*"] }
 ```
 
+## CI workflows
+
+```
+/engineering-kit:add-ci-workflows
+```
+
+Run it in a project to add the missing CI workflows or align the existing ones. It
+picks them from the tools the project uses, shows a plan and waits for a
+confirmation before writing; commits and pull requests are left to you.
+
+- The standard is read from `Scrapkit/ci-pipeline` at its latest major tag, on
+  every run: nothing is copied into this package
+  ([ADR 0001](docs/adr/0001-ci-callers-read-from-ci-pipeline.md)). It needs
+  access to GitHub and a `ci-pipeline` release that includes
+  `examples/catalog.json`.
+- Only the inputs that belong to the project (its database, its working
+  directory, …) survive an alignment; triggers, file names and versions follow
+  the standard.
+- Packages are tested on a matrix of PHP and Laravel versions. Apps are tested
+  on one PHP version, their server's: declare it as `config.platform.php` in
+  `composer.json`.
+
 ## Using with Laravel Boost
 
 Projects that use [Laravel Boost](https://laravel.com/docs/boost) need no
 extra configuration. The kit ships Boost's third-party package conventions:
 AI guidelines in `resources/boost/guidelines/core.blade.php` (a condensed
 version of the org rules, deferring to the full docs in
-`vendor/scrapkit/engineering-kit/docs/`) and the four prompts as Agent Skills
+`vendor/scrapkit/engineering-kit/docs/`) and the five prompts as Agent Skills
 in `resources/boost/skills/`. With both packages installed,
 `php artisan boost:install` — or `boost:update --discover` on an existing
 Boost setup — detects the kit, inlines the guidelines into the generated

@@ -4,6 +4,26 @@ All notable changes to `scrapkit/engineering-kit` / `@scrapkit/engineering-kit`
 are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## Unreleased
+
+### Added
+
+- **`/engineering-kit:add-ci-workflows`**, a skill that adds a project's CI
+  caller workflows and aligns the existing ones, hand-written ones included.
+  It reads the standard from `Scrapkit/ci-pipeline` at its latest major tag on
+  every run, shows a plan and writes only after a confirmation. Delivered
+  through the plugin and Laravel Boost like the other prompts. It needs a
+  `ci-pipeline` release that includes `examples/catalog.json`.
+- `CONTEXT.md`, a glossary, and `docs/adr/0001`, on why the callers are not
+  shipped in the kit.
+
+### Changed
+
+- `engineering-kit:install` points to the skill for CI instead of naming a
+  `ci-pipeline` version.
+- The example project has one caller workflow per tool, on `@v2`, instead of a
+  single `ci.yml` on `@v1`.
+
 ## v2.5.0 - 2026-12-26
 
 ### Added
