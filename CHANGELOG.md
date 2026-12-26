@@ -4,7 +4,7 @@ All notable changes to `scrapkit/engineering-kit` / `@scrapkit/engineering-kit`
 are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## Unreleased
+## v2.6.0 - 2026-12-26
 
 ### Added
 
@@ -12,8 +12,8 @@ and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.
   caller workflows and aligns the existing ones, hand-written ones included.
   It reads the standard from `Scrapkit/ci-pipeline` at its latest major tag on
   every run, shows a plan and writes only after a confirmation. Delivered
-  through the plugin and Laravel Boost like the other prompts. It needs a
-  `ci-pipeline` release that includes `examples/catalog.json`.
+  through the plugin and Laravel Boost like the other prompts. It reads
+  `ci-pipeline` 2.5.0 or later.
 - `CONTEXT.md`, a glossary, and `docs/adr/0001`, on why the callers are not
   shipped in the kit.
 

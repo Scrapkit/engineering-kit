@@ -188,8 +188,7 @@ confirmation before writing; commits and pull requests are left to you.
 - The standard is read from `Scrapkit/ci-pipeline` at its latest major tag, on
   every run: nothing is copied into this package
   ([ADR 0001](docs/adr/0001-ci-callers-read-from-ci-pipeline.md)). It needs
-  access to GitHub and a `ci-pipeline` release that includes
-  `examples/catalog.json`.
+  access to GitHub.
 - Only the inputs that belong to the project (its database, its working
   directory, …) survive an alignment; triggers, file names and versions follow
   the standard.
