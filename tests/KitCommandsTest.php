@@ -186,22 +186,43 @@ describe('engineering-kit:update', function () {
     it('keeps locally modified legacy prompt copies without --force', function () {
         $files = new Filesystem;
         $files->ensureDirectoryExists(base_path('.claude/commands'));
-        file_put_contents(base_path('.claude/commands/code-review.md'), '# custom prompt');
+        file_put_contents(base_path('.claude/commands/quality-audit.md'), '# custom prompt');
 
         $this->artisan('engineering-kit:update')->assertSuccessful();
 
-        expect(file_get_contents(base_path('.claude/commands/code-review.md')))->toBe('# custom prompt');
+        expect(file_get_contents(base_path('.claude/commands/quality-audit.md')))->toBe('# custom prompt');
     });
 
     it('removes locally modified legacy prompt copies with --force', function () {
         $files = new Filesystem;
         $files->ensureDirectoryExists(base_path('.claude/commands'));
-        file_put_contents(base_path('.claude/commands/code-review.md'), '# custom prompt');
+        file_put_contents(base_path('.claude/commands/quality-audit.md'), '# custom prompt');
 
         $this->artisan('engineering-kit:update', ['--force' => true])->assertSuccessful();
 
-        expect($files->exists(base_path('.claude/commands/code-review.md')))->toBeFalse();
+        expect($files->exists(base_path('.claude/commands/quality-audit.md')))->toBeFalse();
         expect($files->isDirectory(base_path('.claude/commands')))->toBeFalse();
+    });
+
+    it('removes copies of retired prompts only with --force', function () {
+        $files = new Filesystem;
+        $files->ensureDirectoryExists(base_path('.claude/commands'));
+
+        foreach (Manifest::retiredCopies() as $target) {
+            file_put_contents(base_path($target), '# old prompt');
+        }
+
+        $this->artisan('engineering-kit:update')->assertSuccessful();
+
+        foreach (Manifest::retiredCopies() as $target) {
+            expect(file_get_contents(base_path($target)))->toBe('# old prompt');
+        }
+
+        $this->artisan('engineering-kit:update', ['--force' => true])->assertSuccessful();
+
+        foreach (Manifest::retiredCopies() as $target) {
+            expect($files->exists(base_path($target)))->toBeFalse("expected {$target} to be removed");
+        }
     });
 
     it('enables the engineering-kit plugin in .claude/settings.json', function () {

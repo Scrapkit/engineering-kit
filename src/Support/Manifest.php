@@ -83,10 +83,7 @@ final class Manifest
     {
         return [
             'add-ci-workflows' => [],
-            'code-review' => ['pull-request-guidelines.md', 'security-guidelines.md'],
-            'feature-development' => ['architecture-guidelines.md', 'rfc-guidelines.md'],
             'quality-audit' => ['coding-guidelines.md', 'architecture-guidelines.md', 'security-guidelines.md'],
-            'refactoring' => [],
             'release' => ['package-guidelines.md'],
         ];
     }
@@ -123,10 +120,23 @@ final class Manifest
     public static function legacyCopies(): array
     {
         return [
-            '.claude/commands/code-review.md' => self::packagePath('plugins/engineering-kit/skills/code-review/SKILL.md'),
-            '.claude/commands/feature-development.md' => self::packagePath('plugins/engineering-kit/skills/feature-development/SKILL.md'),
-            '.claude/commands/refactoring.md' => self::packagePath('plugins/engineering-kit/skills/refactoring/SKILL.md'),
             '.claude/commands/quality-audit.md' => self::packagePath('plugins/engineering-kit/skills/quality-audit/SKILL.md'),
+        ];
+    }
+
+    /**
+     * Pre-2.0 prompt copies whose prompt the kit no longer ships. With no
+     * source left to compare them to, engineering-kit:update cannot tell a
+     * pristine copy from an edited one, so it removes them only with --force.
+     *
+     * @return list<string>
+     */
+    public static function retiredCopies(): array
+    {
+        return [
+            '.claude/commands/code-review.md',
+            '.claude/commands/feature-development.md',
+            '.claude/commands/refactoring.md',
         ];
     }
 }

@@ -1,6 +1,6 @@
 {
   "name": "engineering-kit",
-  "description": "Scrapkit engineering standards as Claude Code skills: quality audit, code review, refactoring, feature development, CI workflows and releases",
+  "description": "Scrapkit engineering standards as Claude Code skills: quality audit, CI workflows and releases",
   "version": "2.7.0",
   "author": {
     "name": "Vincenzo Scozzari",

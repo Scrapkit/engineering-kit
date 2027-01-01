@@ -27,7 +27,7 @@ processes/     how the team works — TDD, DORA delivery metrics, dev tooling (i
 configs/       php/ (phpstan.neon, pint.json)  javascript/ (eslint, prettier, tsconfig)  testing/ (pest, vitest)
 templates/     PR template, issue template, RFC template, commit convention
 claude/        org-wide CLAUDE.md, imported into each project's CLAUDE.md
-plugins/       the Claude Code plugin: reusable prompts (code review, feature dev, refactoring, quality audit, CI workflows, releases)
+plugins/       the Claude Code plugin: reusable prompts (quality audit, CI workflows, releases)
                plus a SessionStart hook that carries the org rules where Composer cannot
 resources/     boost/ — guidelines and skills auto-discovered by Laravel Boost
 examples/      a fully wired Laravel + React + TypeScript consumer project
@@ -81,13 +81,10 @@ entry becomes unnecessary but keeps working — nothing to migrate.
 
 ## The prompts as a Claude Code plugin
 
-The six prompts ship **only** as a Claude Code plugin, installed over git
+The three prompts ship **only** as a Claude Code plugin, installed over git
 rather than Composer, so one route reaches every repository — PHP or not — and
 no un-namespaced copy can drift. They are namespaced accordingly:
 `/engineering-kit:quality-audit`, not `/quality-audit`.
-
-`code-review`, `feature-development` and `refactoring` are deprecated and go away
-in 3.0.0: use Claude Code's `/code-review`, and a plain request for the other two.
 
 **In a project that runs `engineering-kit:install`** there is nothing to do:
 the command writes the plugin enablement into `.claude/settings.json` (see the
@@ -221,7 +218,7 @@ Projects that use [Laravel Boost](https://laravel.com/docs/boost) need no
 extra configuration. The kit ships Boost's third-party package conventions:
 AI guidelines in `resources/boost/guidelines/core.blade.php` (a condensed
 version of the org rules, deferring to the full docs in
-`vendor/scrapkit/engineering-kit/docs/`) and the six prompts as Agent Skills
+`vendor/scrapkit/engineering-kit/docs/`) and the three prompts as Agent Skills
 in `resources/boost/skills/`. With both packages installed,
 `php artisan boost:install` — or `boost:update --discover` on an existing
 Boost setup — detects the kit, inlines the guidelines into the generated

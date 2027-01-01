@@ -22,6 +22,14 @@ The full standards live in `vendor/scrapkit/engineering-kit/docs/`
 - Name the branch `<type>/#<issue>-<description>/<name>`, e.g.
   `feat/#42-passkey-login/vincenzo` (`name` is the developer who owns it).
 
+### When developing a feature
+
+- Stay in scope: no drive-by refactors.
+- Get an RFC accepted before implementing a new runtime dependency or external
+  service, an architectural change that is hard to reverse, a new `scrapkit/*`
+  package, or a breaking change to the shared standards
+  (see `rfc-guidelines.md`).
+
 ### When generating code
 
 - PHP: Pint (`laravel` preset) and PHPStan level 7 via the shared configs;

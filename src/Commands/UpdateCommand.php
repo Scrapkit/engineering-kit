@@ -60,6 +60,22 @@ class UpdateCommand extends Command
             $this->components->twoColumnDetail($target, '<fg=yellow>differs from package (kept local version)</>');
         }
 
+        foreach (Manifest::retiredCopies() as $target) {
+            if (! $files->exists(base_path($target))) {
+                continue;
+            }
+
+            if ($this->option('force')) {
+                $files->delete(base_path($target));
+                $this->components->twoColumnDetail($target, '<fg=green>removed (no longer shipped)</>');
+
+                continue;
+            }
+
+            $skipped[] = $target;
+            $this->components->twoColumnDetail($target, '<fg=yellow>no longer shipped (kept local version)</>');
+        }
+
         $commandsDir = base_path('.claude/commands');
 
         if ($files->isDirectory($commandsDir) && $files->files($commandsDir) === [] && $files->directories($commandsDir) === []) {
