@@ -9,7 +9,7 @@
     {
       "name": "engineering-kit",
       "source": "./plugins/engineering-kit",
-      "description": "Scrapkit engineering standards as Claude Code skills: quality audit, code review, refactoring, feature development and CI workflows"
+      "description": "Scrapkit engineering standards as Claude Code skills: quality audit, code review, refactoring, feature development, CI workflows and releases"
     }
   ]
 }
