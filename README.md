@@ -27,7 +27,7 @@ processes/     how the team works — TDD, DORA delivery metrics, dev tooling (i
 configs/       php/ (phpstan.neon, pint.json)  javascript/ (eslint, prettier, tsconfig)  testing/ (pest, vitest)
 templates/     PR template, issue template, RFC template, commit convention
 claude/        org-wide CLAUDE.md, imported into each project's CLAUDE.md
-plugins/       the Claude Code plugin: reusable prompts (code review, feature dev, refactoring, quality audit, CI workflows)
+plugins/       the Claude Code plugin: reusable prompts (code review, feature dev, refactoring, quality audit, CI workflows, releases)
                plus a SessionStart hook that carries the org rules where Composer cannot
 resources/     boost/ — guidelines and skills auto-discovered by Laravel Boost
 examples/      a fully wired Laravel + React + TypeScript consumer project
@@ -81,7 +81,7 @@ entry becomes unnecessary but keeps working — nothing to migrate.
 
 ## The prompts as a Claude Code plugin
 
-The five prompts ship **only** as a Claude Code plugin, installed over git
+The six prompts ship **only** as a Claude Code plugin, installed over git
 rather than Composer, so one route reaches every repository — PHP or not — and
 no un-namespaced copy can drift. They are namespaced accordingly:
 `/engineering-kit:quality-audit`, not `/quality-audit`.
@@ -196,13 +196,29 @@ confirmation before writing; commits and pull requests are left to you.
   on one PHP version, their server's: declare it as `config.platform.php` in
   `composer.json`.
 
+## Releases
+
+```
+/engineering-kit:release [X.Y.Z]
+```
+
+Run it in a repository that publishes `vX.Y.Z` tags. It follows
+[`docs/package-guidelines.md`](docs/package-guidelines.md) and the way the repository was
+released so far: changelog, manifests, tag, GitHub Release.
+
+- It asks before publishing, and again before moving a major tag (`v2`), which only
+  repositories like `Scrapkit/ci-pipeline` have.
+- When the release is prepared in a pull request, it stops there. Run it again after the
+  merge to publish.
+- It runs only when you type it.
+
 ## Using with Laravel Boost
 
 Projects that use [Laravel Boost](https://laravel.com/docs/boost) need no
 extra configuration. The kit ships Boost's third-party package conventions:
 AI guidelines in `resources/boost/guidelines/core.blade.php` (a condensed
 version of the org rules, deferring to the full docs in
-`vendor/scrapkit/engineering-kit/docs/`) and the five prompts as Agent Skills
+`vendor/scrapkit/engineering-kit/docs/`) and the six prompts as Agent Skills
 in `resources/boost/skills/`. With both packages installed,
 `php artisan boost:install` — or `boost:update --discover` on an existing
 Boost setup — detects the kit, inlines the guidelines into the generated

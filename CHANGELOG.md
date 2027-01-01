@@ -4,6 +4,17 @@ All notable changes to `scrapkit/engineering-kit` / `@scrapkit/engineering-kit`
 are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## Unreleased
+
+### Added
+
+- **`/engineering-kit:release`**, a skill that releases a repository by
+  `docs/package-guidelines.md`: version, changelog, manifests, tag and GitHub
+  Release. It adapts to how the repository is released, asks before publishing
+  and, where there is a moving major tag, asks again before moving it. It runs
+  only when typed. Delivered through the plugin and Laravel Boost like the
+  other prompts.
+
 ## v2.6.0 - 2026-12-26
 
 ### Added

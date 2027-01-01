@@ -87,6 +87,7 @@ final class Manifest
             'feature-development' => ['architecture-guidelines.md', 'rfc-guidelines.md'],
             'quality-audit' => ['coding-guidelines.md', 'architecture-guidelines.md', 'security-guidelines.md'],
             'refactoring' => [],
+            'release' => ['package-guidelines.md'],
         ];
     }
 
