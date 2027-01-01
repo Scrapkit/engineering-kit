@@ -55,18 +55,18 @@ Same PR process as any change, plus:
   already there, so no project ever carries the rules twice.
 - Improvements to the org-wide rules go through a PR to this package, so all
   teams get them on their next `composer update`.
-- Six reusable prompts ship with the kit — `code-review`,
-  `feature-development`, `refactoring`, `quality-audit`, `add-ci-workflows`,
-  `release` — as slash commands in Laravel projects and as a Claude Code plugin
-  everywhere else. Each one that checks against guidelines carries them in its own `references/` directory,
+- Three reusable prompts ship with the kit — `quality-audit`,
+  `add-ci-workflows`, `release` — as slash commands in Laravel projects and as a
+  Claude Code plugin everywhere else. Each one that checks against guidelines carries them in its own `references/` directory,
   so a prompt is never scored against standards from a different release, and
   never silently falls back to invented ones. Installation and the choice
   between the routes are covered in the
   [README](../README.md#the-prompts-as-a-claude-code-plugin).
-- `code-review`, `feature-development` and `refactoring` are deprecated and go away
-  in 3.0.0. The kit states standards, not a way of working.
+- The kit states standards, not a way of working: planning, TDD and review flows
+  come from the developer's own tools, which follow the org-wide rules like any
+  other session.
 - Projects using [Laravel Boost](https://laravel.com/docs/boost) also receive
-  the org rules and the six prompts through Boost's package discovery
+  the org rules and the three prompts through Boost's package discovery
   (`resources/boost/` in this package) — same source, same Composer version.
   On those projects take the prompts from Boost *or* from the Claude Code
   plugin, not both.

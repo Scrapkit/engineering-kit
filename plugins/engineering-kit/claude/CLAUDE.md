@@ -35,6 +35,13 @@ their own `references/` directory; there is no other copy to look for.
   issue number with a short kebab-case description, and the name of the
   developer who owns the branch. Never invent an issue number.
 
+## When developing a feature
+
+- Stay in scope: no drive-by refactors.
+- Get an RFC accepted before implementing a new runtime dependency or external
+  service, an architectural change that is hard to reverse, a new `scrapkit/*`
+  package, or a breaking change to the shared standards.
+
 ## When generating code
 
 - Follow the shared standards: Pint (laravel preset) for PHP, the shared
@@ -49,7 +56,10 @@ their own `references/` directory; there is no other copy to look for.
 ## When refactoring
 
 - Identify the impact first: find every caller and usage before changing a
-  signature or moving code.
+  signature or moving code, including tests, config references and queued or
+  serialized usages.
+- Make sure tests cover the current behavior before changing the code; add
+  characterization tests where they are missing.
 - Do not change public APIs (published package classes, HTTP contracts,
   events) without necessity; when unavoidable, keep backward compatibility or
   flag the break explicitly so it lands in a major release.

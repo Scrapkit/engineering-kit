@@ -4,6 +4,30 @@ All notable changes to `scrapkit/engineering-kit` / `@scrapkit/engineering-kit`
 are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## Unreleased
+
+### Removed
+
+- **BREAKING: the `code-review`, `feature-development` and `refactoring`
+  prompts**, from the plugin and from Laravel Boost. They described a generic way
+  of working that overlaps with the tools developers already use; the kit keeps
+  the standards those tools follow.
+  **Migration note:** replace `/engineering-kit:code-review` with Claude Code's
+  `/code-review`, and `/engineering-kit:feature-development` and
+  `/engineering-kit:refactoring` with a plain request: the org-wide rules still
+  apply. Projects that took the prompts from Laravel Boost delete
+  `.claude/skills/{code-review,feature-development,refactoring}` if
+  `php artisan boost:update` leaves them behind.
+- `engineering-kit:update` removes pre-2.0 copies of these prompts from
+  `.claude/commands/` only with `--force`, since there is no shipped version left
+  to compare them to.
+
+### Changed
+
+- The org-wide `CLAUDE.md` states what only the removed prompts said: when an RFC
+  is needed, staying in scope, and covering the current behavior with tests
+  before a refactor. The Boost guidelines carry the first two.
+
 ## v2.7.0 - 2027-01-01
 
 ### Added
