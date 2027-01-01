@@ -1,7 +1,10 @@
 ---
 name: code-review
-description: Review the current changes against the Scrapkit engineering standards
+description: Deprecated, removed in 3.0.0. Use /code-review instead. Review the current changes against the Scrapkit engineering standards
 ---
+
+> **Deprecated since 2.7.0, removed in 3.0.0.** The replacement is Claude Code's `/code-review`.
+> Say so to the user in one line, then carry on.
 
 Review the pending changes (working tree diff, or the PR branch if given as
 argument: $ARGUMENTS) against the Scrapkit standards.

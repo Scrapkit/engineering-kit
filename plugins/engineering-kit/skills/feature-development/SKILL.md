@@ -1,7 +1,10 @@
 ---
 name: feature-development
-description: Develop a feature following the Scrapkit engineering standards
+description: Deprecated, removed in 3.0.0. Ask for the feature directly instead. Develop a feature following the Scrapkit engineering standards
 ---
+
+> **Deprecated since 2.7.0, removed in 3.0.0.** The replacement is a plain request: the org-wide rules still apply.
+> Say so to the user in one line, then carry on.
 
 Implement the following feature: $ARGUMENTS
 

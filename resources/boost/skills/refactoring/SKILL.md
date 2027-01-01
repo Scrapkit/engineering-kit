@@ -1,7 +1,10 @@
 ---
 name: refactoring
-description: Refactor code safely following the Scrapkit engineering standards
+description: Deprecated, removed in 3.0.0. Ask for the refactor directly instead. Refactor code safely following the Scrapkit engineering standards
 ---
+
+> **Deprecated since 2.7.0, removed in 3.0.0.** The replacement is a plain request: the org-wide rules still apply.
+> Say so to the user in one line, then carry on.
 
 Refactor the following: $ARGUMENTS
 
