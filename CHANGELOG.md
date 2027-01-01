@@ -6,6 +6,13 @@ and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.
 
 ## Unreleased
 
+### Added
+
+- **Files are formatted as Claude edits them.** The plugin has a `PostToolUse`
+  hook that runs the project's Pint on PHP files and its Prettier on frontend
+  files, in repositories under `Scrapkit/` only. It works with PHP and Node
+  installed or through a running Sail, and needs `jq`.
+
 ### Removed
 
 - **BREAKING: the `code-review`, `feature-development` and `refactoring`
