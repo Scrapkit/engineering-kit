@@ -63,6 +63,8 @@ Same PR process as any change, plus:
   never silently falls back to invented ones. Installation and the choice
   between the routes are covered in the
   [README](../README.md#the-prompts-as-a-claude-code-plugin).
+- `code-review`, `feature-development` and `refactoring` are deprecated and go away
+  in 3.0.0. The kit states standards, not a way of working.
 - Projects using [Laravel Boost](https://laravel.com/docs/boost) also receive
   the org rules and the six prompts through Boost's package discovery
   (`resources/boost/` in this package) — same source, same Composer version.

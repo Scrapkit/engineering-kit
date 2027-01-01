@@ -86,6 +86,9 @@ rather than Composer, so one route reaches every repository — PHP or not — a
 no un-namespaced copy can drift. They are namespaced accordingly:
 `/engineering-kit:quality-audit`, not `/quality-audit`.
 
+`code-review`, `feature-development` and `refactoring` are deprecated and go away
+in 3.0.0: use Claude Code's `/code-review`, and a plain request for the other two.
+
 **In a project that runs `engineering-kit:install`** there is nothing to do:
 the command writes the plugin enablement into `.claude/settings.json` (see the
 list above), and everyone who clones the project gets the prompts with no

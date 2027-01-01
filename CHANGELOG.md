@@ -15,6 +15,14 @@ and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.
   only when typed. Delivered through the plugin and Laravel Boost like the
   other prompts.
 
+### Deprecated
+
+- **The `code-review`, `feature-development` and `refactoring` prompts**, in the
+  plugin and in Laravel Boost; 3.0.0 removes them. They describe a generic way of
+  working that overlaps with the tools developers already use. Replace
+  `/engineering-kit:code-review` with Claude Code's `/code-review`, and the other
+  two with a plain request: the org-wide rules still apply.
+
 ## v2.6.0 - 2026-12-26
 
 ### Added
