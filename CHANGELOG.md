@@ -4,7 +4,7 @@ All notable changes to `scrapkit/engineering-kit` / `@scrapkit/engineering-kit`
 are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## v3.0.0 - 2027-01-01
+## v3.1.0 - 2027-01-02
 
 ### Added
 
@@ -12,6 +12,8 @@ and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.
   hook that runs the project's Pint on PHP files and its Prettier on frontend
   files, in repositories under `Scrapkit/` only. It works with PHP and Node
   installed or through a running Sail, and needs `jq`.
+
+## v3.0.0 - 2027-01-01
 
 ### Removed
 
