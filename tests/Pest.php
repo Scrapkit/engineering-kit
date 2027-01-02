@@ -30,3 +30,19 @@ function cleanupKitFiles(): void
         }
     }
 }
+
+/** A git repository with $remote as its origin. */
+function makeRepository(string $remote): string
+{
+    $directory = sys_get_temp_dir().'/engineering-kit-hook-'.bin2hex(random_bytes(6));
+    mkdir($directory, 0755, true);
+
+    shell_exec(sprintf(
+        'git -C %s init --quiet && git -C %s remote add origin %s',
+        escapeshellarg($directory),
+        escapeshellarg($directory),
+        escapeshellarg($remote)
+    ));
+
+    return $directory;
+}

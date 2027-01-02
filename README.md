@@ -28,7 +28,7 @@ configs/       php/ (phpstan.neon, pint.json)  javascript/ (eslint, prettier, ts
 templates/     PR template, issue template, RFC template, commit convention
 claude/        org-wide CLAUDE.md, imported into each project's CLAUDE.md
 plugins/       the Claude Code plugin: reusable prompts (quality audit, CI workflows, releases)
-               plus a SessionStart hook that carries the org rules where Composer cannot
+               plus two hooks: one carries the org rules where Composer cannot, one formats edited files
 resources/     boost/ — guidelines and skills auto-discovered by Laravel Boost
 examples/      a fully wired Laravel + React + TypeScript consumer project
 src/           the artisan install/update commands
@@ -135,6 +135,23 @@ is deliberately narrow:
 
 So the hook is a fallback for the repositories Composer misses, never a second
 parallel channel, and no project ever carries the rules twice.
+
+### Formatting on edit
+
+After each edit by Claude in a repository under `Scrapkit/`, the plugin formats that
+file with the project's own tools: Pint for PHP, Prettier for JavaScript, TypeScript,
+Vue and CSS.
+
+- It runs only what the project has installed. Prettier also needs a config file, and
+  its `.prettierignore` applies. Blade views and files ignored by git are left alone.
+- PHP and Node run directly when they are installed, otherwise through Sail if it is
+  running. If neither is possible, Claude is told once per session.
+- Pint keeps unused imports here, or it would remove an import before the code that
+  uses it is written. The project's own Pint run still removes them.
+- A syntax error is reported to Claude.
+- It needs `jq`; without it, nothing is formatted.
+
+It does not replace the formatters in CI.
 
 ### Which route to use
 

@@ -1,0 +1,118 @@
+#!/usr/bin/env bash
+# PostToolUse hook for the scrapkit/engineering-kit plugin.
+#
+# Formats the file Claude just edited with the project's own formatter: Pint
+# for PHP, Prettier for the frontend. It never installs or chooses one: a
+# project without the formatter is left alone.
+
+set -euo pipefail
+
+payload="$(cat)"
+
+command -v jq >/dev/null 2>&1 || exit 0
+
+file="$(jq -r '.tool_input.file_path // empty' <<<"${payload}")"
+session="$(jq -r '.session_id // "none"' <<<"${payload}")"
+
+[ -f "${file}" ] || exit 0
+
+# The repository of the file, not of the session: Claude may edit a worktree
+# or a sibling project.
+root="$(git -C "$(dirname "${file}")" rev-parse --show-toplevel 2>/dev/null)" || exit 0
+origin="$(git -C "${root}" remote get-url origin 2>/dev/null || true)"
+
+# Scrapkit repositories only, like session-start.
+if [[ ! "${origin}" =~ ^.*github\.com[:/][Ss]crapkit/ ]]; then
+    exit 0
+fi
+
+cd "${root}"
+path="$(realpath "${file}")"
+path="${path#"$(realpath "${root}")"/}"
+
+# Dependencies and ignored files are not the project's code.
+if git check-ignore -q -- "${path}"; then
+    exit 0
+fi
+
+sail_is_running() {
+    [ -f vendor/bin/sail ] && command -v docker >/dev/null 2>&1 &&
+        [ -n "$(docker compose ps --status running -q "${APP_SERVICE:-laravel.test}" 2>/dev/null </dev/null)" ]
+}
+
+# Tells Claude once per session, not at every edit, that files stay unformatted.
+skipped() {
+    local marker="${TMPDIR:-/tmp}/engineering-kit-format-${session//[^A-Za-z0-9_-]/}-$1"
+
+    [ -e "${marker}" ] && exit 0
+    touch "${marker}"
+    jq -n --arg context "$2" \
+        '{hookSpecificOutput: {hookEventName: "PostToolUse", additionalContext: $context}}'
+    exit 0
+}
+
+# Exit code 2 hands the formatter's message to Claude: usually a syntax error.
+run() {
+    local output
+
+    if ! output="$("$@" 2>&1 </dev/null)"; then
+        printf '%s could not format %s:\n%s\n' "${formatter}" "${path}" "${output}" >&2
+        exit 2
+    fi
+}
+
+format_php() {
+    formatter=Pint
+    [ -f vendor/bin/pint ] || exit 0
+
+    local runner
+    if command -v php >/dev/null 2>&1; then
+        runner=(php vendor/bin/pint)
+    elif sail_is_running; then
+        runner=(bash vendor/bin/sail bin pint)
+    else
+        skipped pint "PHP files are not being formatted on edit: PHP is not installed and Sail is not running. Run Pint on the changed files before finishing."
+    fi
+
+    # Pint removes unused imports. Between the edit that adds an import and the
+    # one that uses it, that would undo the first, so the rule waits for the
+    # project's own Pint run. The config sits in vendor/ because Sail sees only
+    # the project directory.
+    local base='{}'
+    [ -f pint.json ] && base="$(cat pint.json)"
+    config="$(mktemp vendor/engineering-kit-pint.XXXXXX)"
+    trap 'rm -f "${config}"' EXIT
+    jq '.rules = ((.rules // {} | if type == "object" then . else {} end) + {no_unused_imports: false})' \
+        <<<"${base}" >"${config}"
+    chmod 644 "${config}"
+
+    run "${runner[@]}" --config "${config}" "${path}"
+}
+
+format_frontend() {
+    formatter=Prettier
+    [ -f node_modules/.bin/prettier ] || exit 0
+
+    local runner
+    if command -v node >/dev/null 2>&1; then
+        runner=(node_modules/.bin/prettier)
+    elif sail_is_running; then
+        runner=(bash vendor/bin/sail node node_modules/.bin/prettier)
+    else
+        skipped prettier "Frontend files are not being formatted on edit: Node is not installed and Sail is not running. Run Prettier on the changed files before finishing."
+    fi
+
+    # Prettier may be there only as someone else's dependency. Without a config
+    # the project has not adopted it.
+    "${runner[@]}" --find-config-path "${path}" >/dev/null 2>&1 </dev/null || exit 0
+
+    run "${runner[@]}" --write --ignore-unknown "${path}"
+}
+
+case "${path}" in
+    *.blade.php) ;;
+    *.php) format_php ;;
+    *.js | *.jsx | *.mjs | *.cjs | *.ts | *.tsx | *.mts | *.cts | *.vue | *.css | *.scss) format_frontend ;;
+esac
+
+exit 0
